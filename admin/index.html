@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>דשבורד · סקר בעלי עסקים 2026</title>
+  <link rel="icon" href="../assets/mark-black.png">
+  <link rel="stylesheet" href="admin.css">
+  <script src="../config.js"></script>
+  <script src="../settings.js"></script>
+  <script src="../questions.js"></script>
+  <script src="admin.js" defer></script>
+</head>
+<body>
+
+<div id="login" class="login" hidden>
+  <form class="login__box" id="loginForm">
+    <img src="../assets/logo-white.png" alt="הכפלה עסקית" width="170" height="75">
+    <h1>דשבורד הסקר</h1>
+    <p>מקלידים את מפתח הניהול. הוא נשמר בדפדפן הזה בלבד.</p>
+    <input type="password" id="keyInput" autocomplete="current-password" aria-label="מפתח ניהול" placeholder="מפתח ניהול">
+    <button class="b b--gold">כניסה</button>
+    <p class="login__err" id="loginErr" hidden>המפתח לא נכון.</p>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <header class="head">
+    <a href="../" class="head__logo"><img src="../assets/logo-white.png" alt="הכפלה עסקית" width="120" height="53"></a>
+    <div class="head__title"><b>סקר בעלי עסקים 2026</b><span id="mode"></span></div>
+    <div class="head__acts">
+      <button class="b b--ghost" id="refresh">רענון</button>
+      <button class="b b--gold" id="export">הורדה לאקסל</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="overview" class="on">סקירה</button>
+    <button role="tab" data-tab="cross">פילוח</button>
+    <button role="tab" data-tab="open">תשובות פתוחות</button>
+    <button role="tab" data-tab="people">משיבים</button>
+    <button role="tab" data-tab="settings">הגדרות</button>
+  </nav>
+
+  <section class="filters" id="filters">
+    <div class="filters__row" id="filterSelects"></div>
+    <div class="filters__sum"><span id="filterSum"></span><button class="link" id="clearFilters" hidden>ניקוי הסינון</button></div>
+  </section>
+
+  <main class="main">
+    <div id="tab-overview" class="tab"></div>
+    <div id="tab-cross" class="tab" hidden></div>
+    <div id="tab-open" class="tab" hidden></div>
+    <div id="tab-people" class="tab" hidden></div>
+    <div id="tab-settings" class="tab" hidden></div>
+  </main>
+</div>
+
+<aside class="drawer" id="drawer" hidden>
+  <div class="drawer__in">
+    <button class="drawer__x" id="drawerClose" aria-label="סגירה">✕</button>
+    <div id="drawerBody"></div>
+  </div>
+</aside>
+<div class="toast" id="toast" hidden></div>
+
+</body>
+</html>
