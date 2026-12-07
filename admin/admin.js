@@ -92,7 +92,7 @@
 
   // ---------- ציור ----------
   function draw() {
-    $('#mode').textContent = SHEET ? 'מחובר לגיליון Google' : 'מצב הדגמה: הנתונים נשמרים רק בדפדפן הזה';
+    $('#mode').textContent = SHEET ? 'מחובר: התשובות נשמרות באחסון הפרטי של הסקר' : 'מצב הדגמה: הנתונים נשמרים רק בדפדפן הזה';
     drawFilters();
     $('#filters').hidden = tab === 'settings';
     ({ overview: drawOverview, cross: drawCross, open: drawOpen, people: drawPeople, settings: drawSettings })[tab]();
@@ -354,6 +354,7 @@
     copy.addEventListener('click', async () => { try { await navigator.clipboard.writeText(CFG.siteUrl); toast('הקישור הועתק: ' + CFG.siteUrl); } catch (e) { toast(CFG.siteUrl); } });
     ta.append(copy);
     if (SHEET) {
+      if (CFG.mail) {
       const pending = live().filter(r => r.email && r.consent && !r.mailed).length;
       const send = el('button', 'b', 'שליחת המתנה במייל למי שעוד לא קיבל (' + pending + ')'); send.type = 'button';
       send.disabled = !pending || !settings['gift.url'];
@@ -363,6 +364,7 @@
         try { const n = await api.mailPending(); toast('נשלחו ' + n + ' מיילים.'); refresh(); } catch (e) { toast('השליחה לא הצליחה.'); send.disabled = false; }
       });
       ta.append(send);
+      }
       const out = el('button', 'b b--line', 'יציאה'); out.type = 'button';
       out.addEventListener('click', () => { localStorage.removeItem(KEY_STORE); location.reload(); });
       ta.append(out);

@@ -339,7 +339,7 @@
       const btn = $('#giftBtn');
       if (giftUrl) {
         btn.hidden = false; btn.href = giftUrl;
-        $('#giftText').textContent = 'הקישור נשלח גם למייל שלך. אם הוא לא בתיבה, כדאי להציץ בספאם. הכתובת: ⁨' + mail + '⁩';
+        $('#giftText').textContent = 'כדאי לשמור את הקישור. אשלח אותו גם למייל שלך: ⁨' + mail + '⁩';
       } else {
         btn.hidden = true;
         $('#giftText').textContent = 'הקישור לסדנה יישלח אליך למייל ב-24 השעות הקרובות. הכתובת: ⁨' + mail + '⁩';
