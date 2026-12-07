@@ -6,7 +6,7 @@ window.SITE_SETTINGS = [
   { group: 'ההגרלה', key: 'raffle.on', label: 'להציג הגרלה? (כן / לא)', def: 'כן' },
   { group: 'ההגרלה', key: 'raffle.name', label: 'הפרס בהגרלה', def: 'קורס המכירות המלא שלי' },
   { group: 'ההגרלה', key: 'raffle.value', label: 'שווי הפרס בשקלים', def: '3,000' },
-  { group: 'קישורים בדף התודה', key: 'group.url', label: 'קישור לקבוצת הוואטסאפ של הקהילה', def: 'https://itamarshulem.co.il/community', type: 'url' },
+  { group: 'קישורים בדף התודה', key: 'group.url', label: 'קישור לקבוצת הוואטסאפ של הקהילה', def: 'https://chat.whatsapp.com/FbiM2XixGsv6J777othk70', type: 'url' },
   { group: 'דף הפתיחה', key: 'video.url', label: 'קישור לסרטון ההסבר (יוטיוב)', def: '', type: 'url' },
   { group: 'דף הפתיחה', key: 'hero.sub', label: 'משפט ההסבר בפתיחה', type: 'long',
     def: 'אני עובד בימים אלו על תכנים וכלים חדשים לבעלי עסקים מהמגזר החרדי והדתי. לפני שאני יוצא לדרך, חשוב לי לשמוע ממך ישירות מה באמת קורה אצלך בעסק.' },

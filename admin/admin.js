@@ -268,13 +268,16 @@
     box.textContent = '';
     const pick = el('div', 'pick');
     const mk = (text, on, fn) => { const b = el('button', 'b b--sm ' + (on ? '' : 'b--line'), text); b.type = 'button'; b.addEventListener('click', fn); return b; };
-    pick.append(mk('רק מי שרוצה עזרה אישית', ui.hotOnly, () => { ui.hotOnly = !ui.hotOnly; drawPeople(); }));
+    const hotN = view().filter(isHot).length;
+    pick.append(mk('רק מי שביקש קשר (' + hotN + ')', ui.hotOnly, () => { ui.hotOnly = !ui.hotOnly; drawPeople(); }));
     const delN = all.filter(r => r.deleted_at).length;
     if (delN || ui.showDeleted) pick.append(mk('סל מחזור (' + delN + ')', ui.showDeleted, () => { ui.showDeleted = !ui.showDeleted; drawPeople(); }));
     box.append(pick);
     let rows = ui.showDeleted ? all.filter(r => r.deleted_at) : view();
     if (ui.hotOnly) rows = rows.filter(isHot);
     if (!rows.length) return emptyState(box);
+    rows = rows.filter(isHot).concat(rows.filter(r => !isHot(r)));
+    if (hotN && !ui.showDeleted) box.append(el('p', 'hotnote', hotN + ' משיבים ביקשו שאיצור איתם קשר. הם מסומנים בזהב ומופיעים ראשונים.'));
     const card = el('div', 'card'); const sc = el('div', 'scroll');
     const t = el('table', 'people');
     const hr = el('tr');
@@ -285,6 +288,7 @@
       const tr = el('tr');
       [fmtDate(r.created_at), r.name || 'אנונימי', r.phone || '', r.email || '', DIM.sector.get(r), DIM.stage.get(r), DIM.revenue.get(r), r.answers.wanthelp || '', r.consent ? 'כן' : 'לא', r.mailed ? 'כן' : 'לא']
         .forEach(v => tr.append(el('td', '', v)));
+      if (isHot(r)) { tr.className = 'hot'; tr.children[1].prepend(el('span', 'hottag', 'ליצור קשר')); }
       tr.tabIndex = 0;
       tr.addEventListener('click', () => openDrawer(r));
       tr.addEventListener('keydown', e => { if (e.key === 'Enter') openDrawer(r); });
