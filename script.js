@@ -339,16 +339,15 @@
       const btn = $('#giftBtn');
       if (giftUrl) {
         btn.hidden = false; btn.href = giftUrl;
-        $('#giftText').textContent = 'כדאי לשמור את הקישור. אשלח אותו גם למייל שלך: ⁨' + mail + '⁩';
+        $('#giftText').textContent = 'הסדנה מחכה לך כאן. כדאי לשמור את הקישור כבר עכשיו.';
       } else {
         btn.hidden = true;
         $('#giftText').textContent = 'הקישור לסדנה יישלח אליך למייל ב-24 השעות הקרובות. הכתובת: ⁨' + mail + '⁩';
       }
     }
-    const st = safeUrl(settings['status.url']), gr = safeUrl(settings['group.url']);
-    $('#statusBtn').hidden = !st; if (st) $('#statusBtn').href = st;
+    const gr = safeUrl(settings['group.url']);
     $('#groupBtn').hidden = !gr; if (gr) $('#groupBtn').href = gr;
-    $('#joins').hidden = !st && !gr;
+    $('#joins').hidden = !gr;
     const text = 'איתמר שולם בונה תכנים וכלים חדשים לבעלי עסקים במגזר, ושואל אותנו מה אנחנו צריכים. סקר קצר, ובסוף מתנה: ' + settings['gift.name'] + ' בשווי ' + settings['gift.value'] + ' ש"ח. ' + (CFG.siteUrl || location.origin + location.pathname);
     $('#shareBtn').href = 'https://wa.me/?text=' + encodeURIComponent(text);
   }
