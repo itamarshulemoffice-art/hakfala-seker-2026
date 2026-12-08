@@ -285,6 +285,22 @@
     };
   }
 
+  // CRM (Itamar 8.12): a respondent who left a name and phone is also saved as a lead in the office CRM, source seker-2026
+  function sendToCrm(p) {
+    try {
+      const phone = (p.phone || '').replace(/\D/g, '');
+      if (!p.name || phone.length < 9) return;
+      const summary = REAL.filter(q => p.answers[q.id]).map(q => q.label + ': ' + p.answers[q.id]).join(' | ');
+      const body = new URLSearchParams({ name: p.name, phone, email: p.email || '', consent: p.consent ? '1' : '',
+        note: ('מילא את סקר בעלי עסקים 2026. ' + summary).slice(0, 490) });
+      if (p.source) body.set('utm_source', p.source);
+      const url = 'https://hakfala-leads.vercel.app/api/lead?k=hk7Qp2vR9sK4&src=seker-2026';
+      const data = body.toString();
+      if (navigator.sendBeacon) navigator.sendBeacon(url, new Blob([data], { type: 'application/x-www-form-urlencoded' }));
+      else fetch(url, { method: 'POST', keepalive: true, mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: data }).catch(() => {});
+    } catch (e) { /* the CRM copy never blocks the survey */ }
+  }
+
   async function submit(anon) {
     if (sending) return;
     const d = state.details || {};
@@ -306,6 +322,7 @@
         const data = await res.json();
         if (!data.ok) throw new Error(data.error || 'send');
         state.sent = { anon, mailed: !!data.mailed };
+        if (!anon) sendToCrm(p);
       } else {
         const all = JSON.parse(localStorage.getItem(DEMO_STORE) || '[]').filter(r => r.id !== p.rid);
         all.unshift({ id: p.rid, created_at: new Date().toISOString(), answers: p.answers, name: p.name, email: p.email, phone: p.phone, consent: p.consent, source: p.source, seconds: p.seconds, device: p.device, mailed: false, deleted_at: null });
