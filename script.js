@@ -294,7 +294,10 @@
       const body = new URLSearchParams({ name: p.name, phone, email: p.email || '', consent: p.consent ? '1' : '',
         note: ('מילא את סקר בעלי עסקים 2026. ' + summary).slice(0, 490) });
       if (p.source) body.set('utm_source', p.source);
-      const url = 'https://hakfala-leads.vercel.app/api/lead?k=hk7Qp2vR9sK4&src=seker-2026';
+      // 9.12 (איתמר): מי שענה "כן" על עזרה אישית מסומן ב-CRM כליד שדורש טיפול
+      const wants = p.answers.wanthelp === 'כן';
+      const src = wants ? 'סקר 2026 · ביקש עזרה אישית · דורש טיפול' : 'seker-2026';
+      const url = 'https://hakfala-leads.vercel.app/api/lead?k=hk7Qp2vR9sK4&src=' + encodeURIComponent(src);
       const data = body.toString();
       if (navigator.sendBeacon) navigator.sendBeacon(url, new Blob([data], { type: 'application/x-www-form-urlencoded' }));
       else fetch(url, { method: 'POST', keepalive: true, mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: data }).catch(() => {});
