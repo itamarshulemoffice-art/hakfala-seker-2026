@@ -286,13 +286,32 @@
   }
 
   // CRM (Itamar 8.12): a respondent who left a name and phone is also saved as a lead in the office CRM, source seker-2026
+  // 9.12 (איתמר): הערה לכרטיס ב-CRM: מה כתב על הבעיה, פרטי העסק, ומשפט פתיחה מוכן לשיחה
+  function crmNote(p) {
+    const a = p.answers || {};
+    const cut = (t, n) => { t = String(t || '').replace(/\s+/g, ' ').trim(); return t.length > n ? t.slice(0, n - 1) + '…' : t; };
+    const wants = a.wanthelp === 'כן';
+    const lines = [wants ? 'ביקש עזרה אישית בסקר בעלי עסקים 2026 · דורש טיפול' : 'מילא את סקר בעלי עסקים 2026 (לא ביקש עזרה אישית)'];
+    const prob = [['challenge', 'האתגר מספר 1'], ['frustration', 'התסכול היומיומי'], ['broken', 'מה מקולקל בתחום'], ['achievement', 'מה רוצה להשיג ב-12 חודשים'], ['question', 'השאלה שלו לאיתמר']]
+      .filter(([k]) => a[k]).map(([k, l]) => '• ' + l + ': ' + cut(a[k], 400));
+    if (prob.length) lines.push('', 'מה כתב על הבעיה:', ...prob);
+    const biz = [['what', 'העסק'], ['stage', 'מצב העסק'], ['revenue', 'הכנסה חודשית'], ['years', 'שנות פעילות'], ['team', 'עובדים']]
+      .filter(([k]) => a[k]).map(([k, l]) => l + ': ' + cut(a[k], 120));
+    if (biz.length) lines.push('', 'על העסק: ' + biz.join(' · '));
+    const first = String(p.name || '').trim().split(/\s+/)[0] || '';
+    const pain = cut(a.challenge || a.frustration || a.broken || '', 140);
+    let open = 'היי' + (first ? ' ' + first : '') + ', כאן יוסי מהצוות של איתמר שולם. ראיתי שמילאת את הסקר שלנו' + (wants ? ' וביקשת עזרה אישית' : '') + '.';
+    open += pain ? ' כתבת שמה שהכי מעסיק אותך עכשיו זה "' + pain + '". אשמח לשמוע איפה זה עומד היום ומה כבר ניסית.' : ' אשמח לשמוע מה הכי תוקע אותך היום בעסק.';
+    lines.push('', 'איך לפתוח את השיחה:', open);
+    return lines.join('\n').slice(0, 2900);
+  }
+
   function sendToCrm(p) {
     try {
       const phone = (p.phone || '').replace(/\D/g, '');
       if (!p.name || phone.length < 9) return;
-      const summary = REAL.filter(q => p.answers[q.id]).map(q => q.label + ': ' + p.answers[q.id]).join(' | ');
       const body = new URLSearchParams({ name: p.name, phone, email: p.email || '', consent: p.consent ? '1' : '',
-        note: ('מילא את סקר בעלי עסקים 2026. ' + summary).slice(0, 490) });
+        note: crmNote(p) });
       if (p.source) body.set('utm_source', p.source);
       // 9.12 (איתמר): מי שענה "כן" על עזרה אישית מסומן ב-CRM כליד שדורש טיפול
       const wants = p.answers.wanthelp === 'כן';
