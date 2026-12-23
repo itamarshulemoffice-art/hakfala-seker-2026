@@ -1,11 +1,16 @@
 /* דשבורד הסקר · הכפלה עסקית. שחור, לבן וזהב כהדגשה. */
-@font-face { font-family: "Fb Monopoly Heb"; font-weight: 900; font-display: swap; src: url("../fonts/FbMonopolyHeb-Black.otf") format("opentype"); }
-@font-face { font-family: "Fb Monopoly Heb"; font-weight: 700; font-display: swap; src: url("../fonts/FbMonopolyHeb-Bold.otf") format("opentype"); }
-@font-face { font-family: "Fb Monopoly Heb"; font-weight: 400; font-display: swap; src: url("../fonts/FbMonopolyHeb-Regular.otf") format("opentype"); }
-@font-face { font-family: "Fb Monopoly Heb"; font-weight: 300; font-display: swap; src: url("../fonts/FbMonopolyHeb-Light.otf") format("opentype"); }
+/* Heebo, 23.12.2026: הגופן של כל האתר, במקום Fb Monopoly Heb ו-Index */
+@font-face { font-family: "Heebo"; font-weight: 300; font-display: swap; src: url("../fonts/heebo-hebrew-300.woff2") format("woff2"); unicode-range: U+0590-05FF,U+200C-2010,U+20AA,U+FB1D-FB4F; }
+@font-face { font-family: "Heebo"; font-weight: 300; font-display: swap; src: url("../fonts/heebo-latin-300.woff2") format("woff2"); unicode-range: U+0000-00FF,U+2011-206F,U+20AC,U+2122; }
+@font-face { font-family: "Heebo"; font-weight: 400; font-display: swap; src: url("../fonts/heebo-hebrew-400.woff2") format("woff2"); unicode-range: U+0590-05FF,U+200C-2010,U+20AA,U+FB1D-FB4F; }
+@font-face { font-family: "Heebo"; font-weight: 400; font-display: swap; src: url("../fonts/heebo-latin-400.woff2") format("woff2"); unicode-range: U+0000-00FF,U+2011-206F,U+20AC,U+2122; }
+@font-face { font-family: "Heebo"; font-weight: 700; font-display: swap; src: url("../fonts/heebo-hebrew-700.woff2") format("woff2"); unicode-range: U+0590-05FF,U+200C-2010,U+20AA,U+FB1D-FB4F; }
+@font-face { font-family: "Heebo"; font-weight: 700; font-display: swap; src: url("../fonts/heebo-latin-700.woff2") format("woff2"); unicode-range: U+0000-00FF,U+2011-206F,U+20AC,U+2122; }
+@font-face { font-family: "Heebo"; font-weight: 900; font-display: swap; src: url("../fonts/heebo-hebrew-900.woff2") format("woff2"); unicode-range: U+0590-05FF,U+200C-2010,U+20AA,U+FB1D-FB4F; }
+@font-face { font-family: "Heebo"; font-weight: 900; font-display: swap; src: url("../fonts/heebo-latin-900.woff2") format("woff2"); unicode-range: U+0000-00FF,U+2011-206F,U+20AC,U+2122; }
 :root { --gold: #E6CB72; --gold-d: #A9842F; --grad: linear-gradient(135deg, #F8E592, #C9A44B); --line: #E2E2E2; --mut: #555; --surf: #F5F5F5; }
 * { box-sizing: border-box; }
-body { margin: 0; font-family: "Fb Monopoly Heb", "Heebo", Arial, sans-serif; font-weight: 400; font-size: 16px; line-height: 1.5; color: #000; background: var(--surf); }
+body { margin: 0; font-family: "Heebo", Arial, sans-serif; font-weight: 400; font-size: 16px; line-height: 1.5; color: #000; background: var(--surf); }
 h1, h2, h3, p { margin: 0; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
